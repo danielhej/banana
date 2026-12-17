@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 databases/*/connection.env
+databases/*/schema.json
+databases/*/overview.md
+databases/*/notes.md
+databases/*/queries/
 databases/**/*.sqlite
 databases/**/*.sqlite3
 databases/**/*.db
