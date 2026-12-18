@@ -20,7 +20,7 @@ puis il rend les lignes. Il ne cuisine pas. La commande est `banana`.
 
 </div>
 
-## 🍌 Version courte
+## 🍌 SQL en lecture seule pour les agents de code
 
 Banana est un outil SQL en lecture seule pour les agents de code. Il apprend le vrai schéma MySQL, MariaDB, Postgres ou SQLite, pour que Cursor, Claude et Codex arrêtent d'inventer les tables et les colonnes.
 
@@ -59,6 +59,18 @@ Codex, Cursor, OpenCode, Cline, Windsurf et Junie lisent `AGENTS.md`. Claude et 
 `databases/` reste sur ta machine. Connexions, schémas, notes et requêtes enregistrées sont dans le gitignore. Donne au compte de la base un droit de lecture seul. Banana qui vérifie le SQL, ce n'est pas la base qui refuse l'écriture.
 
 La sortie reste en `tsv`, pour que vingt lignes ne reviennent pas déguisées en tableau markdown. `banana format` si tu veux vraiment le costume.
+
+## Pourquoi un agent de code invente-t-il les noms de colonnes ?
+
+Parce qu'il n'a pas vu le schéma. `banana add` le garde en local, puis `banana search` et `banana check` l'obligent à utiliser les vrais noms avant `banana run`.
+
+## Est-ce que ça marche avec MySQL, Postgres et SQLite ?
+
+Oui. MySQL, MariaDB, Postgres et SQLite sont inclus. Une autre base connue de SQLAlchemy marche une fois le driver installé. MongoDB n'est pas du SQL, donc non.
+
+## Peut-il modifier ou supprimer des lignes ?
+
+Non. `INSERT`, `UPDATE`, `DELETE` et le DDL sont refusés. Donne aussi au compte de la base un droit de lecture seule. La vérification de Banana ne remplace pas ce droit.
 
 La liste des commandes est en persan : [GUIDE.md](GUIDE.md). Ce qu'on dit à l'agent : [SKILL.md](SKILL.md).
 

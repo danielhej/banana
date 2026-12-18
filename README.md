@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banana.gif" alt="A pixel banana" width="280">
+<img src="docs/assets/banana.gif" alt="Banana, a read-only SQL tool for coding agents" width="280">
 
 # 🍌 Banana
 
@@ -20,7 +20,7 @@ then hands over the rows. It does not cook. The command is `banana`.
 
 </div>
 
-## 🍌 The short version
+## 🍌 Read-only SQL for coding agents
 
 Banana is a read-only SQL tool for coding agents. It learns the real MySQL, MariaDB, Postgres, or SQLite schema, so Cursor, Claude, Codex, and the rest stop inventing table and column names.
 
@@ -59,6 +59,18 @@ Codex, Cursor, OpenCode, Cline, Windsurf, and Junie read `AGENTS.md`. Claude and
 `databases/` stays on your machine. Connections, schemas, notes, and saved queries are gitignored. Give the database user read-only rights. Banana checking the SQL is not the same thing as the database refusing the write.
 
 Output stays `tsv` so twenty rows do not come back dressed as a markdown table. `banana format` if you actually want the costume.
+
+## Why do coding agents invent column names?
+
+They never saw the schema. Banana stores it locally after `banana add`, then `banana search` and `banana check` make the agent use real table and column names before `banana run`.
+
+## Does Banana work with MySQL, Postgres, and SQLite?
+
+Yes. MySQL, MariaDB, Postgres, and SQLite are built in. Any other SQLAlchemy database works after you install that driver. MongoDB is not SQL, so it is out.
+
+## Can it update or delete rows?
+
+No. `INSERT`, `UPDATE`, `DELETE`, and DDL are rejected. Give the database account read-only rights as well. The check is not a substitute for that.
 
 Command list, in Persian: [GUIDE.md](GUIDE.md). What the agent is told: [SKILL.md](SKILL.md).
 

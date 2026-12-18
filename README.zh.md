@@ -20,7 +20,7 @@
 
 </div>
 
-## 🍌 短版
+## 🍌 给编程 agent 的只读 SQL
 
 Banana 是给编程 agent 用的只读 SQL 工具。它先记住真实的 MySQL、MariaDB、Postgres 或 SQLite 表结构，Cursor、Claude、Codex 这些 agent 就不会再编造表名和列名。
 
@@ -59,6 +59,18 @@ Codex、Cursor、OpenCode、Cline、Windsurf、Junie 读 `AGENTS.md`。Claude �
 `databases/` 留在你自己的机器上。连接、表结构、笔记和保存的查询都在 gitignore 里。给数据库账号只读权限。Banana 检查 SQL，不等于数据库自己拒绝写入。
 
 输出默认是 `tsv`，免得二十行数据打扮成一张 markdown 表回来。真想换衣服，用 `banana format`。
+
+## 为什么 coding agent 会编造列名？
+
+因为它没见过表结构。`banana add` 把 schema 存在本地，`banana search` 和 `banana check` 会在 `banana run` 之前逼它用真实的表名和列名。
+
+## 支持 MySQL、Postgres 和 SQLite 吗？
+
+支持。MySQL、MariaDB、Postgres、SQLite 都是内置的。别的 SQLAlchemy 数据库装上驱动也能连。MongoDB 不是 SQL，所以不行。
+
+## 能更新或删除行吗？
+
+不能。`INSERT`、`UPDATE`、`DELETE` 和 DDL 都会被拒绝。数据库账号也只给读权限。Banana 的检查代替不了这个权限。
 
 命令说明是波斯语：[GUIDE.md](GUIDE.md)。交给 agent 的说明：[SKILL.md](SKILL.md)。
 
