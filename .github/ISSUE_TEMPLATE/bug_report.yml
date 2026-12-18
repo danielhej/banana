@@ -1,0 +1,26 @@
+name: Bug report
+description: A db command failed or returned the wrong schema check
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Do not paste passwords, connection strings, or rows from a real database.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The db command with secrets removed. Example uses the name shop.
+      placeholder: db check shop -q "SELECT id FROM orders"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Python version
+    validations:
+      required: true

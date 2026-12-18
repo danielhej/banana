@@ -1,47 +1,50 @@
 # db-context
 
-شرح کامل دستورها، فایل‌ها، چک SQL و کار ایجنت در [GUIDE.md](GUIDE.md) است.
+Read-only database context for coding agents. The agent calls `db` instead of opening `mysql`, `psql`, or a database driver. The tool discovers a schema once, checks table and column names before execution, and runs only read-only SQL.
 
-اسکیل لوکال برای کار با دیتابیس. ایجنت SQL خام را به کلاینت دیتابیس نمی‌فرستد. این ابزار اسکیما را یک‌بار کشف می‌کند، اسم جدول و ستون را قبل از اجرا چک می‌کند، و فقط کوئری خواندنی را اجرا می‌کند.
+Full behavior is in [GUIDE.md](GUIDE.md). The agent contract is [SKILL.md](SKILL.md).
 
-## نصب
+## Install
+
+Python 3.11 or newer.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -e .
 ```
 
-دستور:
+That puts `db` on the virtualenv path. To call it from any directory, link `scripts/db` onto your `PATH`, or run:
 
 ```bash
-db list
+.venv/bin/python -m db_context list
 ```
 
-## دیتابیس جدید
+To let an agent load the skill, link this repository into that agent's skills directory. The link target must be this repository, because `SKILL.md` lives at the root.
+
+## Use
 
 ```bash
-db add shop --url 'mysql+pymysql://USER:PASSWORD@HOST:3306/shop'
-db add fanbot --dialect mysql --env-file ~/.cursor/skills/fanbot-azki-access/credentials.env --env-prefix FANBOT_DB
-```
-
-`add` اگر اسم وجود نداشته باشد پوشهٔ `databases/<name>/` را می‌سازد، وصل می‌شود، و این‌ها را می‌نویسد:
-
-- `schema.json` — ساختار برای خود ابزار
-- `overview.md` — فهرست جدول‌ها
-- `notes.md` — معنی کسب‌وکار، که با `refresh` پاک نمی‌شود
-- `connection.env` — رمز؛ وارد git نمی‌شود
-
-## کار روزمره
-
-```bash
+db add shop --url 'sqlite:///./shop.sqlite'
 db search shop order
-db values shop orders status
 db describe shop orders
-db run shop -q "SELECT status FROM orders LIMIT 20"
-db sample shop orders --limit 5
-db note shop "status=open means unpaid"
+db check shop -q "SELECT id, status FROM orders LIMIT 20"
+db run shop -q "SELECT id, status FROM orders LIMIT 20"
 ```
 
-اگر ستون غلط باشد کوئری اجرا نمی‌شود و نزدیک‌ترین اسم واقعی برمی‌گردد.
+`add` writes `databases/<name>/`. Passwords, discovered schemas, notes, and saved queries stay in that directory and are gitignored. Use a database user that can only read.
 
-درایور آماده: MySQL، MariaDB، Postgres، SQLite. برای بقیه یک URL از SQLAlchemy بدهید و درایور را در `.venv` نصب کنید.
+Default output is `tsv`. `db format` shows or sets the default. `db check` parses SQL and, with a database name, checks names without executing.
+
+## Safety
+
+The tool rejects `INSERT`, `UPDATE`, `DELETE`, DDL, `FOR UPDATE`, and more than one statement. Do not commit `databases/`, `.env` files, or query results. Report a vulnerability privately; see [SECURITY.md](SECURITY.md).
+
+## Develop
+
+```bash
+.venv/bin/python -m unittest tests.test_db_context
+```
+
+## License
+
+[MIT](LICENSE)

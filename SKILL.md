@@ -25,7 +25,7 @@ The catalog is compared with the database at most every 6 hours. A changed table
 
 1. `list` — which databases exist.
 2. `add` — only if the name is missing and the user gave a connection.
-3. Read `~/Projects/db-context/databases/<name>/notes.md` when it exists.
+3. Read `databases/<name>/notes.md` in this skill directory when it exists.
 4. `search` — pick tables. Trust the first hits. Logs, backups, and `_new` copies are ranked down.
 5. `describe` — one or two tables you will query.
 6. `values` — only for a code or status column, and only if it is a leading index.
@@ -48,11 +48,11 @@ Register a database and discover its schema. Fails if the name already exists.
 
 ```bash
 db add NAME --url 'mysql+pymysql://USER:PASSWORD@HOST:3306/DATABASE'
-db add NAME --dialect mysql --env-file /absolute/credentials.env --env-prefix FANBOT_DB
+db add NAME --dialect mysql --env-file /absolute/credentials.env --env-prefix APP_DB
 db add NAME --dialect postgres --host HOST --port 5432 --user USER --database DB --password-env DB_PASSWORD --schema public
 ```
 
-`--env-prefix FANBOT_DB` reads `FANBOT_DB_HOST`, `PORT`, `USER`, `PASSWORD`, and `NAME` or `DATABASE`. The password stays in that file. If the user gave no connection, ask once. Do not search the disk for `.env` files.
+`--env-prefix APP_DB` reads `APP_DB_HOST`, `PORT`, `USER`, `PASSWORD`, and `NAME` or `DATABASE`. The password stays in that file. If the user gave no connection, ask once. Do not search the disk for `.env` files.
 
 Name: lowercase, starts with a letter, digits, `_`, `-`, max 63.
 
@@ -64,7 +64,7 @@ Find tables and columns in the local pack. Ranked, not alphabetical.
 
 ```bash
 db search NAME words from the question
-db search NAME plate --limit 8
+db search NAME status --limit 8
 db search NAME order --json
 ```
 
@@ -77,7 +77,7 @@ Use the first tables. Do not open `overview.md` to compensate.
 One table: kind, primary key, columns (`name`, type, null), comments, foreign keys, indexes, and note lines that mention this table.
 
 ```bash
-db describe NAME TBThirdOrder
+db describe NAME orders
 ```
 
 Names are case-insensitive. An unknown table returns the closest names.
@@ -87,7 +87,7 @@ Names are case-insensitive. An unknown table returns the closest names.
 Most common values of one column. Runs only when that column is the primary key or the first column of an index. Otherwise it refuses and lists the leading indexes. Do not rewrite a refusal as `GROUP BY` on the whole table.
 
 ```bash
-db values NAME TBThirdOrder CompanyID --limit 20
+db values NAME orders status --limit 20
 ```
 
 `--limit` default 20, hard max 50. Columns are `value` and `n`. Long strings are cut at 80 characters. Use this for codes and statuses, not free text or personal data.
@@ -97,7 +97,7 @@ db values NAME TBThirdOrder CompanyID --limit 20
 Parse SQL and, unless `--syntax`, match tables and columns to the pack. Does not execute.
 
 ```bash
-db check NAME -q "SELECT ID FROM TBThirdOrder LIMIT 20"
+db check NAME -q "SELECT id FROM orders LIMIT 20"
 db check NAME -i ./q.sql
 db check --dialect mysql --syntax -q "SELECT 1"
 ```
@@ -109,14 +109,14 @@ Success is `# check ok ... tables=... columns=...` or `# syntax ok ... statement
 Check SQL, then run it read-only.
 
 ```bash
-db run NAME "SELECT ID, CompanyID FROM TBThirdOrder LIMIT 20"
-db run NAME -q "SELECT ID FROM TBThirdOrder LIMIT 20"
+db run NAME "SELECT id, status FROM orders LIMIT 20"
+db run NAME -q "SELECT id FROM orders LIMIT 20"
 db run NAME -i ./q.sql
 db run NAME @./q.sql
 db run NAME --saved pending
 echo "SELECT 1" | db run NAME
 db run NAME --dry-run -q "SELECT 1"
-db run NAME --format markdown -q "SELECT ID FROM TBThirdOrder LIMIT 20"
+db run NAME --format markdown -q "SELECT id FROM orders LIMIT 20"
 ```
 
 Pass exactly one SQL input: a positional string, `-q` / `--query`, `-i` / `--file`, `@file.sql`, `--saved`, or stdin (`--stdin` forces it).
@@ -134,7 +134,7 @@ A bad column or table reloads those tables once, then checks again. The second f
 `SELECT *` from one known table. No SQL argument. Limit default 5, hard max 20.
 
 ```bash
-db sample NAME TBThirdOrder --limit 5
+db sample NAME orders --limit 5
 ```
 
 ## refresh
@@ -158,7 +158,7 @@ db note NAME "Cancelled orders are excluded from revenue"
 Store a query after it passes `check`. Does not execute. Only when the user asks to keep it. Slug: lowercase, starts with a letter, digits, `_`, `-`, max 41.
 
 ```bash
-db save NAME pending -q "SELECT ID FROM TBThirdOrder WHERE CompanyID = 18 LIMIT 20"
+db save NAME pending -q "SELECT id FROM orders WHERE status = 'open' LIMIT 20"
 db run NAME --saved pending
 ```
 
@@ -179,14 +179,14 @@ db format markdown
 
 ## Writes
 
-These tools are read-only. `INSERT`, `UPDATE`, `DELETE`, DDL, `FOR UPDATE`, and more than one statement are rejected. If the user needs a write, show the SQL in chat and stop. Azki databases stay read-only even if the user asks you to run the write.
+These tools are read-only. `INSERT`, `UPDATE`, `DELETE`, DDL, `FOR UPDATE`, and more than one statement are rejected. If the user needs a write, show the SQL in chat and stop. Production databases stay read-only even if the user asks you to run the write.
 
 ## Files you may read
 
 | Path | Read it? |
 |---|---|
-| `~/Projects/db-context/databases/<name>/notes.md` | yes, business rules |
-| `~/Projects/db-context/databases/<name>/queries/<slug>.sql` | only to see a saved query |
+| `databases/<name>/notes.md` in this skill directory | yes, business rules |
+| `databases/<name>/queries/<slug>.sql` | only to see a saved query |
 | `schema.json`, `overview.md`, `connection.env` | no |
 
 Human-length detail is in [GUIDE.md](GUIDE.md). The calls above are sufficient. Do not invent flags.

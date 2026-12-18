@@ -23,7 +23,7 @@
 
 ## این پروژه چیست
 
-`db-context` یک اسکیل لوکال برای Cursor است. ایجنت به‌جای باز کردن `mysql`، `psql` یا نوشتن کلاینت، یک دستور را صدا می‌زند. آن دستور سه کار را خودش انجام می‌دهد:
+`db-context` یک اسکیل لوکال برای ایجنت کدنویسی است. ایجنت به‌جای باز کردن `mysql`، `psql` یا نوشتن کلاینت، یک دستور را صدا می‌زند. آن دستور سه کار را خودش انجام می‌دهد:
 
 1. بار اول که یک دیتابیس ثبت می‌شود، اسکیما را می‌خواند و کنار همان اسم ذخیره می‌کند.
 2. برای سؤال‌های بعدی در همان فایل محلی جستجو می‌کند، نه در کل دیتابیس.
@@ -37,10 +37,9 @@ MongoDB در این نسخه نیست. هر دیتابیس SQL که SQLAlchemy �
 
 | مسیر | نقش |
 |---|---|
-| `~/Projects/db-context` | کد، ریپوی git، و داده‌های کشف‌شده |
-| `~/.cursor/skills/db-context` | میانبر به همان پوشه، تا Cursor اسکیل را ببیند |
-| `~/.agents/skills/db-context` | همان میانبر |
-| `~/bin/db` | دستور `db` روی PATH. میانبر به `scripts/db` |
+| ریشهٔ همین ریپو | کد و داده‌های کشف‌شده |
+| پوشهٔ skills ایجنت | میانبر به ریشه، تا ایجنت `SKILL.md` را ببیند |
+| یک پوشه روی `PATH` | میانبر `db` به `scripts/db`، یا `pip install -e .` |
 
 از هر پوشه‌ای:
 
@@ -73,7 +72,7 @@ python3 -m venv .venv
 
 اسم کوئری ذخیره‌شده (`save`) همان قاعده را دارد، با حداکثر ۴۱ کاراکتر.
 
-مثال درست: `fanbot`، `bimito`، `shop-db`. مثال غلط: `Fanbot`، `my db`، `1shop`.
+مثال درست: `shop`، `warehouse`، `shop-db`. مثال غلط: `Shop`، `my db`، `1shop`.
 
 ## سه راه ثبت دیتابیس
 
@@ -95,12 +94,12 @@ db add local --url 'sqlite:///./shop.sqlite'
 رمز کپی نمی‌شود. فقط مسیر فایل و اسم متغیرها ذخیره می‌شود. هر بار اتصال، همان فایل دوباره خوانده می‌شود.
 
 ```bash
-db add fanbot --dialect mysql \
-  --env-file ~/.cursor/skills/fanbot-azki-access/credentials.env \
-  --env-prefix FANBOT_DB
+db add shop --dialect mysql \
+  --env-file /absolute/credentials.env \
+  --env-prefix APP_DB
 ```
 
-`--dialect` با `--env-file` اجباری است. `--env-prefix FANBOT_DB` این کلیدها را برمی‌دارد، به ترتیب اولین موردی که مقدار داشته باشد:
+`--dialect` با `--env-file` اجباری است. `--env-prefix APP_DB` این کلیدها را برمی‌دارد، به ترتیب اولین موردی که مقدار داشته باشد:
 
 | فیلد | پسوندها |
 |---|---|
@@ -162,11 +161,11 @@ DIALECT=mysql
 ```text
 DIALECT=mysql
 ENV_FILE=/absolute/credentials.env
-HOST_KEY=FANBOT_DB_HOST
-PORT_KEY=FANBOT_DB_PORT
-USER_KEY=FANBOT_DB_USER
-PASSWORD_KEY=FANBOT_DB_PASSWORD
-DATABASE_KEY=FANBOT_DB_NAME
+HOST_KEY=APP_DB_HOST
+PORT_KEY=APP_DB_PORT
+USER_KEY=APP_DB_USER
+PASSWORD_KEY=APP_DB_PASSWORD
+DATABASE_KEY=APP_DB_NAME
 ```
 
 یا مقدار مستقیم:
@@ -240,7 +239,7 @@ db list
 اگر هیچ اتصالی نباشد چاپ می‌کند `(none)`. وگرنه هر خط:
 
 ```text
-bimito	mysql	tables=273	discovered=2026-12-17T21:06:41+03:30	notes
+shop	mysql	tables=12	discovered=2026-01-01T00:00:00+00:00	notes
 ```
 
 اگر اتصال هست ولی هنوز اسکیما کشف نشده: `name	not-discovered`.
@@ -248,7 +247,7 @@ bimito	mysql	tables=273	discovered=2026-12-17T21:06:41+03:30	notes
 ### refresh
 
 ```bash
-db refresh bimito
+db refresh shop
 ```
 
 کل اسکیما را از نو می‌سازد. `notes.md`، `queries/` و `connection.env` را نگه می‌دارد. برای عوض شدن عادی جدول‌ها لازم نیست. آن کار خودکار است و پایین‌تر توضیح داده شده. `refresh` فقط برای ساختن دوبارهٔ پک از صفر است.
@@ -260,15 +259,15 @@ db refresh bimito
 نتیجه رتبه‌بندی شده است، نه فهرست الفبایی. اگر از آخرین چک کاتالوگ بیشتر از ۶ ساعت گذشته باشد، ابزار قبل از جستجو اسکیما را با دیتابیس هماهنگ می‌کند.
 
 ```bash
-db search bimito order
-db search bimito plate --limit 12 --json
+db search shop order
+db search shop status --limit 12 --json
 ```
 
 هر کلمه جدا سنجیده می‌شود، بدون توجه به بزرگی حروف. ترتیب امتیاز:
 
 1. اسم دقیقاً همان کلمه
 2. جمع یا پسوند خیلی کوتاه (`order` داخل `orders`)
-3. کلمهٔ آخر اسم، که معمولاً خود موجودیت است (`TBThirdOrder` برای `order`)
+3. کلمهٔ آخر اسم، که معمولاً خود موجودیت است (`orders` برای `order`)
 4. یکی از بخش‌های اسم (`customer` داخل `customer_id`)
 5. شروع اسم، بعد زیررشته
 
@@ -292,7 +291,7 @@ orders	table	4 columns	pk=id
 یک جدول از پک، بدون اتصال تازه.
 
 ```bash
-db describe bimito TBThirdOrder
+db describe shop orders
 ```
 
 خروجی: نوع جدول، کلید اصلی، ستون‌ها با نوع و `null` یا `not null`، توضیح ستون اگر دیتابیس comment داشته باشد، foreign key، ایندکس، و خط‌هایی از `notes.md` که اسم همین جدول داخلشان باشد.
@@ -304,11 +303,11 @@ db describe bimito TBThirdOrder
 SQL را با پک چک می‌کند. اگر قبول شد اجرا می‌کند. اگر رد شد به دیتابیس وصل نمی‌شود.
 
 ```bash
-db run bimito "SELECT id FROM TBThirdOrder LIMIT 20"
-db run bimito -q "SELECT id FROM TBThirdOrder LIMIT 20"
-db run bimito -i ./q.sql
-db run bimito @./q.sql
-db run bimito --saved pending
+db run shop "SELECT id FROM orders LIMIT 20"
+db run shop -q "SELECT id FROM orders LIMIT 20"
+db run shop -i ./q.sql
+db run shop @./q.sql
+db run shop --saved pending
 echo "SELECT 1" | db run shop
 ```
 
@@ -319,8 +318,8 @@ echo "SELECT 1" | db run shop
 سینتکس را با SQLGlot می‌خواند و اجرا نمی‌کند. با اسم دیتابیس، جدول و ستون را هم با پک تطبیق می‌دهد. `--syntax` فقط پارس است و به اسکیما کاری ندارد.
 
 ```bash
-db check bimito -q "SELECT id FROM TBThirdOrder LIMIT 20"
-db check bimito -i ./q.sql
+db check shop -q "SELECT id FROM orders LIMIT 20"
+db check shop -i ./q.sql
 db check --dialect mysql --syntax -q "SELECT 1"
 ```
 
@@ -335,7 +334,7 @@ db check --dialect mysql --syntax -q "SELECT 1"
 خط اول خروجی متنی:
 
 ```text
-# db=bimito dialect=mysql tables=TBThirdOrder columns=id mode=read rows=20 truncated=False
+# db=shop dialect=mysql tables=orders columns=id mode=read rows=20 truncated=False
 ```
 
 بعد سرستون‌ها و ردیف‌ها با tab. مقدار `null` تهی است. tab و خط جدید داخل سلول جایگزین می‌شوند. صفر ردیف یعنی `(0 rows)`.
@@ -345,9 +344,9 @@ db check --dialect mysql --syntax -q "SELECT 1"
 ```json
 {
   "meta": {
-    "db": "bimito",
+    "db": "shop",
     "dialect": "mysql",
-    "tables": ["TBThirdOrder"],
+    "tables": ["orders"],
     "columns": ["id"],
     "mode": "read",
     "rows": 20,
@@ -368,7 +367,7 @@ db check --dialect mysql --syntax -q "SELECT 1"
 اگر چک کاتالوگ شکست خورده باشد و پک بیشتر از ۷ روز عمر داشته باشد، روی stderr هشدار می‌آید و اجرا ادامه پیدا می‌کند:
 
 ```text
-# schema pack is 12 days old — run: db refresh bimito
+# schema pack is 12 days old — run: db refresh shop
 ```
 
 ## فرمت خروجی
@@ -378,7 +377,7 @@ db check --dialect mysql --syntax -q "SELECT 1"
 ```bash
 db format
 db format markdown
-db run bimito --format csv -q "SELECT ID, CompanyID FROM TBThirdOrder LIMIT 20"
+db run shop --format csv -q "SELECT ID, customer_id FROM orders LIMIT 20"
 ```
 
 `db format` بدون اسم، فرمت فعلی و فهرست را نشان می‌دهد. با اسم، پیش‌فرض را در `output.format` ذخیره می‌کند. این فایل وارد git نمی‌شود. `--json` همان `--format json` است.
@@ -407,7 +406,7 @@ db run bimito --format csv -q "SELECT ID, CompanyID FROM TBThirdOrder LIMIT 20"
 SQL از کاربر نمی‌گیرد. جدول باید در پک باشد. خودش `SELECT * FROM <table> LIMIT n` می‌سازد، با نقل‌قول شناسهٔ همان گویش. برای Postgres اگر اسکیما در پک باشد، `schema.table` استفاده می‌شود.
 
 ```bash
-db sample bimito TBThirdOrder --limit 5
+db sample shop orders --limit 5
 ```
 
 `--limit` پیش‌فرض ۵ و سقف ۲۰ است. همان هدر `# db=...` را دارد و `columns=*`.
@@ -417,8 +416,8 @@ db sample bimito TBThirdOrder --limit 5
 مقدارهای پرتکرار یک ستون، فقط وقتی آن ستون اولین ستون یک ایندکس یا کلید اصلی باشد. وگرنه اسکن جدول رد می‌شود.
 
 ```bash
-db values bimito TBThirdOrder process
-db values bimito TBThirdOrder process --limit 10
+db values shop orders status
+db values shop orders status --limit 10
 ```
 
 `--limit` پیش‌فرض ۲۰ و سقف ۵۰ است. خروجی `value` و `n` است. رشتهٔ بلندتر از ۸۰ کاراکتر کوتاه می‌شود. این دستور برای کد و وضعیت است، نه برای متن آزاد یا دادهٔ شخصی. اگر ایندکس نباشد پیام، ستون‌های مجاز را فهرست می‌کند و کد خروج ۲ است. آن را به `GROUP BY` روی کل جدول تبدیل نکنید.
@@ -430,7 +429,7 @@ db values bimito TBThirdOrder process --limit 10
 یک قاعده یا معنی ستون را به ته `notes.md` اضافه می‌کند. تاریخ با منطقهٔ زمانی ماشین کنارش نوشته می‌شود.
 
 ```bash
-db note bimito "Cancelled orders are excluded from revenue"
+db note shop "Cancelled orders are excluded from revenue"
 ```
 
 نتیجهٔ کوئری و نمونهٔ ردیف را اینجا ننویسید. این فایل را ایجنت می‌خواند.
@@ -440,8 +439,8 @@ db note bimito "Cancelled orders are excluded from revenue"
 کوئری را با همان چک `run` بررسی می‌کند و در `databases/<name>/queries/<slug>.sql` می‌نویسد. اجرا نمی‌کند. فقط وقتی کاربر خواسته کوئری نگه داشته شود.
 
 ```bash
-db save bimito pending -q "SELECT id FROM TBThirdOrder WHERE process = 0 LIMIT 20"
-db run bimito --saved pending
+db save shop pending -q "SELECT id FROM orders WHERE status = 'open' LIMIT 20"
+db run shop --saved pending
 ```
 
 اگر اسم ستون غلط باشد فایل نوشته نمی‌شود.
@@ -517,7 +516,7 @@ SQL was not executed.
 5. `describe` فقط برای یکی دو جدولی که واقعاً در کوئری می‌آیند.
 6. `run` با `LIMIT`. اگر رد شد، با اسم‌هایی که ابزار گفته کوئری را عوض کن. همان متن را دوباره نفرست.
 7. خط `# db=... tables=...` را در جواب به کاربر بیاور تا معلوم باشد کدام دیتابیس و کدام جدول استفاده شده.
-8. نوشتن را اجرا نکن. SQL نوشتنی را در چت نشان بده و بس. دیتابیس‌های ازکی حتی اگر کاربر از ایجنت اجرای نوشتن بخواهد، فقط‌خواندنی می‌مانند.
+8. نوشتن را اجرا نکن. SQL نوشتنی را در چت نشان بده و بس. دیتابیس عملیاتی حتی اگر کاربر از ایجنت اجرای نوشتن بخواهد، فقط‌خواندنی می‌ماند.
 9. `schema.json` را در context لود نکن. `overview.md` را هم برای دیتابیس بزرگ به‌جای `search` باز نکن.
 
 ## متغیر محیطی
@@ -545,6 +544,7 @@ SQL was not executed.
 | `db_context/discover.py` | خواندن جدول، ستون، کلید، ایندکس و نوشتن پک |
 | `db_context/preflight.py` | پارس SQL و رد اسم ناشناس |
 | `db_context/execute.py` | اتصال، حالت فقط‌خواندنی، سقف ردیف، `sample` |
+| `db_context/formats.py` | شکل‌های خروجی |
 | `db_context/render.py` | متن tabدار، JSON، متن `describe` |
 | `db_context/errors.py` | `ToolError` با کد خروج |
 | `scripts/db` | اجرا با پایتون `.venv`. روی PATH با نام `db` |
@@ -559,4 +559,4 @@ SQL was not executed.
 - کش Redis، سرور MCP، و دیتابیس برداری. Cursor همین `db` را صدا می‌زند.
 - ذخیرهٔ خودکار کوئری موفق. `save` فقط با درخواست صریح است.
 - کشف دوبارهٔ کل دیتابیس در هر کوئری. کاتالوگ حداکثر هر ۶ ساعت یک‌بار مقایسه می‌شود و فقط جدول‌های عوض‌شده نوشته می‌شوند.
-- کپی رمز ازکی داخل ریپو. اتصال‌های فعلی با `ENV_FILE` به فایل credential همان اسکیل‌های قبلی اشاره می‌کنند.
+- کپی رمز داخل ریپو. `connection.env`، `schema.json`، یادداشت‌ها و کوئری‌های ذخیره‌شده وارد git نمی‌شوند.

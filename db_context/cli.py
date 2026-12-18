@@ -613,7 +613,7 @@ def build_parser() -> argparse.ArgumentParser:
     add.add_argument("--schema")
     add.add_argument("--password-env", help="environment variable that holds the password")
     add.add_argument("--env-file")
-    add.add_argument("--env-prefix", help="prefix such as FANBOT_DB or BIMITO_MYSQL")
+    add.add_argument("--env-prefix", help="prefix such as APP_DB")
     add.add_argument("--host-key")
     add.add_argument("--port-key")
     add.add_argument("--user-key")

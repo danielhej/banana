@@ -297,7 +297,7 @@ class SearchRankTest(unittest.TestCase):
 
         pack = {
             "tables": {
-                "TBThirdOrder": {
+                "CustomerOrder": {
                     "kind": "table",
                     "columns": [
                         {"name": "order_id", "type": "INT"},
@@ -306,13 +306,13 @@ class SearchRankTest(unittest.TestCase):
                     "primary_key": ["order_id"],
                     "foreign_keys": [],
                 },
-                "TBThirdOrderLog": {
+                "CustomerOrderLog": {
                     "kind": "table",
                     "columns": [{"name": "order_id", "type": "INT"}],
                     "primary_key": [],
                     "foreign_keys": [],
                 },
-                "TBFireOrder_orig_info_backup_20260920": {
+                "CustomerOrder_orig_info_backup_20260920": {
                     "kind": "table",
                     "columns": [{"name": "order_id", "type": "INT"}],
                     "primary_key": [],
@@ -327,12 +327,12 @@ class SearchRankTest(unittest.TestCase):
             }
         }
         self.assertFalse(is_noise("Dialog"))
-        self.assertTrue(is_noise("TBThirdOrderLog"))
-        self.assertTrue(is_noise("_TBThirdOrder_new"))
+        self.assertTrue(is_noise("CustomerOrderLog"))
+        self.assertTrue(is_noise("_CustomerOrder_new"))
         names = [item["table"] for item in rank_tables(pack, ["order"], limit=8)]
-        self.assertEqual(names[0], "TBThirdOrder")
-        self.assertLess(names.index("TBThirdOrder"), names.index("TBThirdOrderLog"))
-        self.assertLess(names.index("TBThirdOrder"), names.index("TBFireOrder_orig_info_backup_20260920"))
+        self.assertEqual(names[0], "CustomerOrder")
+        self.assertLess(names.index("CustomerOrder"), names.index("CustomerOrderLog"))
+        self.assertLess(names.index("CustomerOrder"), names.index("CustomerOrder_orig_info_backup_20260920"))
         self.assertNotIn("Dialog", names)
 
 
