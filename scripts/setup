@@ -1,0 +1,56 @@
+#!/bin/sh
+# Install banana and link this repo into skill folders that already exist.
+set -eu
+set -o pipefail
+if ! command -v uv >/dev/null 2>&1; then
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+target=$0
+while [ -L "$target" ]; do
+  linkdir=$(CDPATH= cd -- "$(dirname "$target")" && pwd)
+  target=$(readlink "$target")
+  case $target in
+    /*) ;;
+    *) target=$linkdir/$target ;;
+  esac
+done
+ROOT=$(CDPATH= cd -- "$(dirname "$target")/.." && pwd)
+cd "$ROOT"
+
+uv sync --frozen
+
+mkdir -p "$HOME/bin"
+ln -sfn "$ROOT/scripts/banana" "$HOME/bin/banana"
+ln -sfn "$ROOT/scripts/banana" "$HOME/bin/db"
+
+link_skill() {
+  base=$1
+  if [ ! -d "$base" ]; then
+    return 0
+  fi
+  mkdir -p "$base/skills"
+  ln -sfn "$ROOT" "$base/skills/banana"
+  if [ -L "$base/skills/db-context" ]; then
+    rm -f "$base/skills/db-context"
+  fi
+  echo "skill $base/skills/banana"
+}
+
+link_skill "$HOME/.cursor"
+link_skill "$HOME/.agents"
+link_skill "$HOME/.claude"
+link_skill "$HOME/.codex"
+link_skill "$HOME/.openclaw"
+link_skill "$HOME/.config/opencode"
+link_skill "$HOME/.gemini"
+link_skill "$HOME/.junie"
+link_skill "$HOME/.continue"
+link_skill "$HOME/.windsurf"
+link_skill "$HOME/.cline"
+
+echo "banana -> $HOME/bin/banana"
+case ":$PATH:" in
+  *":$HOME/bin:"*) ;;
+  *) echo "Add $HOME/bin to PATH." >&2 ;;
+esac

@@ -1,0 +1,17 @@
+.venv/
+*.egg-info/
+dist/
+build/
+output.format
+__pycache__/
+*.pyc
+.pytest_cache/
+databases/*/connection.env
+databases/*/.checked
+databases/*/schema.json
+databases/*/overview.md
+databases/*/notes.md
+databases/*/queries/
+databases/**/*.sqlite
+databases/**/*.sqlite3
+databases/**/*.db

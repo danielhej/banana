@@ -1,0 +1,23 @@
+name: Bug
+description: A banana command failed or checked the schema wrong
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: No passwords, connection strings, or rows from a real database.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      placeholder: banana check shop -q "SELECT id FROM orders"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Python version
+    validations:
+      required: true

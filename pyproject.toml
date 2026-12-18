@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "banana"
+version = "0.1.0"
+description = "Banana. Peel the schema, then read the rows. The command is banana."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Daniel Hej" }]
+dependencies = [
+  "sqlalchemy>=2.0",
+  "sqlglot>=26",
+  "pymysql>=1.1",
+  "psycopg[binary]>=3.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/danielhej/banana"
+
+[project.scripts]
+banana = "db_context.cli:main"
+db = "db_context.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["db_context*"]

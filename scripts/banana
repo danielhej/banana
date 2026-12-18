@@ -1,0 +1,17 @@
+#!/bin/sh
+target=$0
+while [ -L "$target" ]; do
+  linkdir=$(CDPATH= cd -- "$(dirname "$target")" && pwd)
+  target=$(readlink "$target")
+  case $target in
+    /*) ;;
+    *) target=$linkdir/$target ;;
+  esac
+done
+ROOT=$(CDPATH= cd -- "$(dirname "$target")/.." && pwd)
+PYTHON="$ROOT/.venv/bin/python"
+if [ ! -x "$PYTHON" ]; then
+  echo "db is not installed. From $ROOT run: sh scripts/setup" >&2
+  exit 1
+fi
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PYTHON" -m db_context "$@"
