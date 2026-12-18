@@ -22,7 +22,9 @@ then hands over the rows. It does not cook. The command is `banana`.
 
 ## 🍌 The short version
 
-A banana is not a database IDE. It is the thing you give the agent so it stops inventing columns.
+Banana is a read-only SQL tool for coding agents. It learns the real MySQL, MariaDB, Postgres, or SQLite schema, so Cursor, Claude, Codex, and the rest stop inventing table and column names.
+
+A banana is not a database IDE. It is the thing you give the agent before it writes a query.
 
 `banana add` remembers the schema. `banana search` ranks the real tables and shoves logs, backups, and `_new` copies down the list. `banana check` rejects a fictional column before the database ever sees it. `banana run` is select-only. `INSERT` does not get a second chance.
 

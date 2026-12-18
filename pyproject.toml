@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "banana"
 version = "0.1.0"
-description = "Banana. Peel the schema, then read the rows. The command is banana."
+description = "Read-only SQL for coding agents. Learns the real MySQL, Postgres, or SQLite schema. The command is banana."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

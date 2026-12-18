@@ -22,7 +22,9 @@
 
 ## 🍌 短版
 
-香蕉不是数据库 IDE。把它交给 agent，免得它自己发明列名。
+Banana 是给编程 agent 用的只读 SQL 工具。它先记住真实的 MySQL、MariaDB、Postgres 或 SQLite 表结构，Cursor、Claude、Codex 这些 agent 就不会再编造表名和列名。
+
+它不是数据库 IDE。写查询之前，把它交给 agent。
 
 `banana add` 记住表结构。`banana search` 把真表排到前面，日志、备份和 `_new` 副本往后靠。`banana check` 在虚构列碰到数据库之前就拒绝它。`banana run` 只读。`INSERT` 没有第二次机会。
 

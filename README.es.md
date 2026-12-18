@@ -22,7 +22,9 @@ y entonces entrega las filas. No cocina. El comando es `banana`.
 
 ## 🍌 En corto
 
-Un plátano no es un IDE de bases de datos. Es lo que le das al agente para que deje de inventar columnas.
+Banana es una herramienta SQL de solo lectura para agentes de código. Aprende el esquema real de MySQL, MariaDB, Postgres o SQLite, así Cursor, Claude y Codex dejan de inventar tablas y columnas.
+
+No es un IDE de bases de datos. Es lo que le das al agente antes de que escriba la consulta.
 
 `banana add` se queda con el esquema. `banana search` sube las tablas de verdad y empuja hacia abajo logs, copias de respaldo y las `_new`. `banana check` rechaza una columna inventada antes de que llegue a la base. `banana run` solo lee. `INSERT` no tiene segunda oportunidad.
 

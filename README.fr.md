@@ -22,7 +22,9 @@ puis il rend les lignes. Il ne cuisine pas. La commande est `banana`.
 
 ## 🍌 Version courte
 
-Une banane n'est pas un IDE de base de données. C'est ce que tu donnes à l'agent pour qu'il arrête d'inventer des colonnes.
+Banana est un outil SQL en lecture seule pour les agents de code. Il apprend le vrai schéma MySQL, MariaDB, Postgres ou SQLite, pour que Cursor, Claude et Codex arrêtent d'inventer les tables et les colonnes.
+
+Ce n'est pas un IDE de base de données. C'est ce que tu donnes à l'agent avant qu'il écrive la requête.
 
 `banana add` retient le schéma. `banana search` remonte les vraies tables et enfonce les logs, les sauvegardes et les copies `_new`. `banana check` refuse une colonne imaginaire avant qu'elle n'atteigne la base. `banana run` est en lecture seule. `INSERT` n'a pas de seconde chance.
 
