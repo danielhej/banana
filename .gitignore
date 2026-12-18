@@ -1,8 +1,10 @@
 .venv/
+output.format
 __pycache__/
 *.pyc
 .pytest_cache/
 databases/*/connection.env
+databases/*/.checked
 databases/*/schema.json
 databases/*/overview.md
 databases/*/notes.md

@@ -119,7 +119,7 @@ def overview(pack: dict) -> str:
         f"- discovered_at: {pack.get('discovered_at', '')}",
         f"- tables: {len(tables)}",
         "",
-        "Search and describe through `scripts/db`. Do not load `schema.json`.",
+        "Search and describe through `db`. Do not load `schema.json`.",
         "",
         "## Tables",
     ]
@@ -160,8 +160,61 @@ def write_pack(name: str, pack: dict) -> Path:
     return folder
 
 
+def _live_names(inspector, schema: str | None) -> dict[str, tuple[str, str]]:
+    found: dict[str, tuple[str, str]] = {}
+
+    def take(names: list[str], kind: str) -> None:
+        for name in names:
+            if name.startswith("sqlite_"):
+                continue
+            found.setdefault(name.casefold(), (name, kind))
+
+    try:
+        take(list(inspector.get_table_names(schema=schema)), "table")
+    except TypeError:
+        take(list(inspector.get_table_names()), "table")
+    try:
+        take(list(inspector.get_view_names(schema=schema)), "view")
+    except Exception:
+        pass
+    try:
+        take(list(inspector.get_materialized_view_names(schema=schema)), "materialized_view")
+    except Exception:
+        pass
+    return found
+
+
+def refresh_named_tables(engine: Engine, pack: dict, names: list[str]) -> list[str]:
+    """Reload only the named tables. Drop a name from the pack when it is gone."""
+    inspector = inspect(engine)
+    schema = pack.get("schema") or None
+    if schema == "":
+        schema = None
+    live = _live_names(inspector, schema)
+    changed: list[str] = []
+    tables = pack.setdefault("tables", {})
+    for requested in names:
+        match = live.get(requested.casefold())
+        stale = [key for key in tables if key.casefold() == requested.casefold()]
+        if match is None:
+            for key in stale:
+                del tables[key]
+                changed.append(key)
+            continue
+        actual, kind = match
+        for key in stale:
+            if key != actual:
+                del tables[key]
+        tables[actual] = _table_info(inspector, actual, kind, schema)
+        tables[actual]["refreshed_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        changed.append(actual)
+    if changed:
+        write_pack(pack["name"], pack)
+    return changed
+
+
 def load_pack(name: str) -> dict:
     path = db_dir(name) / "schema.json"
     if not path.exists():
-        raise ToolError(f"{name} has no schema pack. Run: scripts/db refresh {name}")
+        raise ToolError(f"{name} has no schema pack. Run: db refresh {name}")
     return json.loads(path.read_text(encoding="utf-8"))

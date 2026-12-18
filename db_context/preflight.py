@@ -82,7 +82,36 @@ class _Catalog:
         return difflib.get_close_matches(name, pool, n=8, cutoff=0.4)
 
 
-def check_sql(sql: str, *, dialect: str, pack: dict) -> CheckedSQL:
+def referenced_tables(sql: str, dialect: str) -> list[str]:
+    text = (sql or "").strip()
+    if not text:
+        return []
+    try:
+        trees = [tree for tree in sqlglot.parse(text, read=sqlglot_dialect(dialect)) if tree is not None]
+    except SqlglotError:
+        return []
+    if len(trees) != 1:
+        return []
+    tree = trees[0]
+    cte_names = {_fold(_node_name(cte.args.get("alias")) or _node_name(cte)) for cte in tree.find_all(exp.CTE)}
+    cte_names.discard("")
+    found: list[str] = []
+    seen: set[str] = set()
+    if isinstance(tree, exp.Show):
+        target_name = _node_name(tree.args.get("target"))
+        if target_name:
+            found.append(target_name)
+            seen.add(_fold(target_name))
+    for table in tree.find_all(exp.Table):
+        name = table.name
+        if not name or _fold(name) in cte_names or _fold(name) in seen:
+            continue
+        seen.add(_fold(name))
+        found.append(name)
+    return found
+
+
+def parse_one(sql: str, dialect: str):
     text = (sql or "").strip()
     if not text:
         raise ToolError("empty SQL")
@@ -103,6 +132,18 @@ def check_sql(sql: str, *, dialect: str, pack: dict) -> CheckedSQL:
             raise ToolError(f"`{kind}` is not allowed. This tool is read-only.")
         if getattr(node, "args", None) and node.args.get("locks"):
             raise ToolError("FOR UPDATE / locks are not allowed")
+    return tree
+
+
+def syntax_summary(sql: str, dialect: str) -> str:
+    tree = parse_one(sql, dialect)
+    tables = referenced_tables(sql, dialect)
+    shown = ",".join(tables) if tables else "-"
+    return f"# syntax ok dialect={dialect} statement={type(tree).__name__} tables={shown}"
+
+
+def check_sql(sql: str, *, dialect: str, pack: dict) -> CheckedSQL:
+    tree = parse_one(sql, dialect)
 
     catalog = _Catalog(pack)
     problems: list[str] = []
@@ -186,7 +227,7 @@ def check_sql(sql: str, *, dialect: str, pack: dict) -> CheckedSQL:
 def _missing_table(name: str, catalog: _Catalog) -> str:
     suggestions = catalog.suggest_tables(name)
     hint = f" closest: {', '.join(suggestions)}." if suggestions else ""
-    return f"unknown table `{name}`.{hint} Use `scripts/db search`."
+    return f"unknown table `{name}`.{hint} Use `db search`."
 
 
 def _missing_column(name: str, tables: list[str], catalog: _Catalog) -> str:

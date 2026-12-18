@@ -1,8 +1,17 @@
 #!/bin/sh
-ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+target=$0
+while [ -L "$target" ]; do
+  linkdir=$(CDPATH= cd -- "$(dirname "$target")" && pwd)
+  target=$(readlink "$target")
+  case $target in
+    /*) ;;
+    *) target=$linkdir/$target ;;
+  esac
+done
+ROOT=$(CDPATH= cd -- "$(dirname "$target")/.." && pwd)
 PYTHON="$ROOT/.venv/bin/python"
 if [ ! -x "$PYTHON" ]; then
   echo "skill venv missing. From $ROOT run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
   exit 1
 fi
-exec "$PYTHON" -m db_context "$@"
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PYTHON" -m db_context "$@"

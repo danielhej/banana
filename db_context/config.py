@@ -208,7 +208,7 @@ def load_connection(name: str) -> Connection:
         hint = ", ".join(known) if known else "(none yet)"
         raise ToolError(
             f"unknown database `{name}`. known: {hint}. "
-            f"Add it with: scripts/db add {name} --url ... "
+            f"Add it with: db add {name} --url ... "
             "or --dialect ... --env-file ..."
         )
     env = parse_env(path)
