@@ -4,10 +4,10 @@
 
 # 🍌 Banana
 
-**اول پوست اسکیما. بعد یک گاز از ردیف‌ها.**
+**اول پوست اسکیما رو بکن. بعد یه گاز بزن.**
 
-ایجنت می‌نویسد `statis`. Banana جواب می‌دهد `closest: status`،<br>
-بعد ردیف‌ها را می‌دهد. آشپزی نمی‌کند. دستور `banana` است.
+ایجنت می‌نویسه `statis`. موز می‌گه `closest: status`،<br>
+بعد ردیف‌ها رو می‌ده دستش. آشپزی نمی‌کنه. دستورش `banana`ـه.
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![uv](https://img.shields.io/badge/uv-install-DE5FE9?style=flat-square&logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
@@ -16,33 +16,33 @@
 
 <sub>[English](README.md) · **فارسی** · [中文](README.zh.md) · [Español](README.es.md) · [Français](README.fr.md)</sub>
 
-<a href="#بچسبان"><img alt="بچسبان" src="https://img.shields.io/badge/بچسبان-4493F8?style=for-the-badge" height="40"></a>
+<a href="#بچسبون"><img alt="بچسبون" src="https://img.shields.io/badge/بچسبون-4493F8?style=for-the-badge" height="40"></a>
 
 </div>
 
-## 🍌 نسخهٔ کوتاه
+## 🍌 خلاصه‌ش اینه
 
-موز، محیط دیتابیس نیست. چیزی است که به ایجنت می‌دهی تا ستون از خودش درنیاورد.
+موز محیط دیتابیس نیست. یه چیزیه که می‌دی به ایجنت تا از خودش ستون درنیاره.
 
-`banana add` اسکیما را یاد می‌گیرد. `banana search` جدول واقعی را بالا می‌آورد و لاگ و بک‌آپ و کپی `_new` را هل می‌دهد پایین. `banana check` ستون خیالی را پیش از رسیدن به دیتابیس رد می‌کند. `banana run` فقط خواندن است. `INSERT` فرصت دوم ندارد.
+`banana add` اسکیما رو یاد می‌گیره. `banana search` جدول درست رو می‌کشه بالا، لاگ و بک‌آپ و کپی `_new` رو هول می‌ده پایین. `banana check` ستون خیالی رو همون دم در برمی‌گردونه. `banana run` فقط می‌خونه. `INSERT` شانس دوم نداره.
 
 ```text
 agent:      SELECT statis FROM order
 banana:     unknown column `statis`. closest: status
-agent:      باشه ولی لازم بود این‌جوری بگی؟
+agent:      باشه بابا، لازم بود اینجوری بگی؟
 ```
 
-## 📋 بچسبان
+## 📋 بچسبون
 
-ایجنت کلون می‌کند، نصب می‌کند، و اسکیل را می‌خواند. ریپو خصوصی است، پس آن ماشین باید کلید SSH گیتهاب تو را داشته باشد.
+اینو بده به ایجنت. خودش کلون می‌کنه، نصب می‌کنه، اسکیل رو می‌خونه. ریپو هنوز خصوصیه، پس اون سیستم باید کلید SSH گیتهاب خودت رو داشته باشه.
 
 ```text
 test -d "$HOME/Projects/banana" || git clone git@github.com:danielhej/banana.git "$HOME/Projects/banana"; sh "$HOME/Projects/banana/scripts/setup"; follow "$HOME/Projects/banana/SKILL.md" and use only the banana command for databases. Do not use mysql, psql, or a database driver.
 ```
 
-اگر خودت اینجایی، `sh scripts/setup` کافی است. [uv](https://docs.astral.sh/uv/) قفل وابستگی‌ها را نصب می‌کند، `banana` را در `~/bin` می‌گذارد، و ریپو را به پوشهٔ اسکیل ایجنت‌هایی که از قبل هستند لینک می‌کند.
+خودت تو ریپویی؟ `sh scripts/setup` کافیه. [uv](https://docs.astral.sh/uv/) وابستگی‌ها رو نصب می‌کنه، `banana` رو می‌ذاره تو `~/bin`، و ریپو رو به پوشهٔ اسکیل ایجنت‌هایی که از قبل داری وصل می‌کنه.
 
-بعد:
+بعدش:
 
 ```bash
 banana add shop --url 'sqlite:///./shop.sqlite'
@@ -50,15 +50,15 @@ banana search shop order
 banana run shop -q "SELECT id, status FROM orders LIMIT 20"
 ```
 
-Codex و Cursor و OpenCode و Cline و Windsurf و Junie فایل `AGENTS.md` را می‌خوانند. Claude و Gemini از فایل اشاره‌گر می‌آیند. Copilot فایل `.github/copilot-instructions.md` را می‌خواند.
+Codex و Cursor و OpenCode و Cline و Windsurf و Junie فایل `AGENTS.md` رو می‌خونن. Claude و Gemini از فایل اشاره‌گر میان. Copilot فایل `.github/copilot-instructions.md` رو می‌خونه.
 
 ## 🙈 دست نزن
 
-`databases/` روی ماشین خودت می‌ماند. اتصال، اسکیما، یادداشت و کوئری ذخیره‌شده وارد گیت نمی‌شوند. به کاربر دیتابیس فقط حق خواندن بده. اینکه Banana کوئری را چک کند، با اینکه خود دیتابیس نوشتن را رد کند یکی نیست.
+`databases/` بمونه رو سیستم خودت. اتصال و اسکیما و یادداشت و کوئری ذخیره‌شده نباید بره تو گیت. به اکانت دیتابیس فقط خوندن بده. اینکه موز کوئری رو چک کنه، با اینکه خود دیتابیس نوشتن رو پس بزنه، یکی نیست.
 
-خروجی `tsv` می‌ماند تا بیست ردیف با لباس جدول مارک‌داون برنگردند. اگر واقعاً لباس می‌خواهی، `banana format`.
+خروجی `tsv` می‌مونه که بیست تا ردیف با لباس جدول مارک‌داون برنگردن. اگه واقعاً لباس می‌خوای، `banana format`.
 
-شرح دستورها: [GUIDE.md](GUIDE.md). چیزی که به ایجنت گفته می‌شود: [SKILL.md](SKILL.md).
+شرح دستورها: [GUIDE.md](GUIDE.md). چیزی که به ایجنت گفته می‌شه: [SKILL.md](SKILL.md).
 
 ```bash
 uv run python -m unittest tests.test_db_context
